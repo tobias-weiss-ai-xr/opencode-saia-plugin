@@ -346,6 +346,9 @@ export async function checkForNewModels(
   }
 }
 
+  return { added, removed }
+}
+
 /**
  * Get cache statistics
  * Exposed via /saia-cache command for monitoring
