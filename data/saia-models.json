@@ -1,261 +1,246 @@
 {
-  "generated_at": "2026-10-07T04:29:00.491Z",
+  "generated_at": "2026-11-13T11:34:45.785Z",
   "sources": {
     "live_api": "https://chat-ai.academiccloud.de/v1/models",
     "docs": "https://docs.hpc.gwdg.de/services/ai-services/chat-ai/models/index.html",
     "reasoning": "scripts/reasoning-models.json (curated; see entry sources)",
+    "context": "GWDG docs table, fallback scripts/context-facts.json (curated; see entry sources)",
     "notes": "context_window.tokens is derived from the docs display value (k=1e3, M=1e6); the display string preserves the source. External (closed) models are excluded — the SAIA API does not serve them."
   },
   "live": {
     "models": [
       {
-        "demand": 0,
-        "owned_by": "chat-ai",
-        "id": "apertus-70b-instruct-2509",
-        "name": "Apertus 70B Instruct 2509",
-        "input": [
-          "text"
-        ],
-        "created": 1791347340,
-        "object": "model",
-        "status": "ready",
-        "output": [
-          "text"
-        ]
-      },
-      {
-        "demand": 0,
-        "owned_by": "chat-ai",
-        "id": "devstral-2-123b-instruct-2512",
-        "name": "Devstral 2 123B Instruct 2512",
-        "input": [
-          "text"
-        ],
-        "created": 1791347340,
-        "object": "model",
-        "status": "ready",
-        "output": [
-          "text"
-        ]
-      },
-      {
-        "demand": 0,
-        "owned_by": "chat-ai",
-        "id": "qwen3.8-27b",
-        "name": "Qwen 3.8 27B",
-        "input": [
-          "text"
-        ],
-        "created": 1791347340,
-        "object": "model",
-        "status": "ready",
-        "output": [
-          "text"
-        ]
-      },
-      {
-        "demand": 0,
-        "owned_by": "chat-ai",
         "id": "deepseek-v4-flash-0731",
+        "object": "model",
+        "owned_by": "chat-ai",
+        "created": 1782907438,
         "name": "DeepSeek V4 Flash 0731",
-        "input": [
-          "text"
-        ],
-        "created": 1791347340,
-        "object": "model",
         "status": "ready",
-        "output": [
-          "text"
-        ]
-      },
-      {
         "demand": 0,
-        "owned_by": "chat-ai",
-        "id": "glm-5.3-flash",
-        "name": "GLM 5.3 Flash",
-        "input": [
-          "text",
-          "image",
-          "video"
-        ],
-        "created": 1791347340,
-        "object": "model",
-        "status": "ready",
-        "output": [
-          "text"
-        ]
-      },
-      {
-        "demand": 0,
-        "owned_by": "chat-ai",
-        "id": "qwen3-coder-next",
-        "name": "Qwen 3 Coder Next",
         "input": [
           "text"
         ],
-        "created": 1791347340,
-        "object": "model",
-        "status": "ready",
-        "output": [
-          "text"
-        ]
-      },
-      {
-        "demand": 0,
-        "owned_by": "chat-ai",
-        "id": "qwen3-omni-30b-a3b-instruct",
-        "name": "Qwen 3 Omni 30B A3B Instruct",
-        "input": [
-          "text",
-          "image",
-          "audio"
-        ],
-        "created": 1791347340,
-        "object": "model",
-        "status": "ready",
-        "output": [
-          "text"
-        ]
-      },
-      {
-        "demand": 1,
-        "owned_by": "chat-ai",
-        "id": "mistral-medium-3.5-128b",
-        "name": "Mistral Medium 3.5 128B",
-        "input": [
-          "text"
-        ],
-        "created": 1791347340,
-        "object": "model",
-        "status": "ready",
-        "output": [
-          "text"
-        ]
-      },
-      {
-        "demand": 0,
-        "owned_by": "chat-ai",
-        "id": "qwen3.5-397b-a17b",
-        "name": "Qwen 3.5 397B A17B",
-        "input": [
-          "text",
-          "image"
-        ],
-        "created": 1791347340,
-        "object": "model",
-        "status": "ready",
         "output": [
           "text",
           "thought"
         ]
       },
       {
-        "demand": 0,
+        "id": "deepseek-v4.1-flash-1017",
+        "object": "model",
         "owned_by": "chat-ai",
+        "created": 1793036378,
+        "name": "DeepSeek V4.1 Flash 1017",
+        "status": "ready",
+        "demand": 0,
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text",
+          "thought"
+        ]
+      },
+      {
+        "id": "eurollm-22b-instruct-2512",
+        "object": "model",
+        "owned_by": "chat-ai",
+        "created": 1785482424,
+        "name": "EuroLLM 22B Instruct 2512",
+        "status": "ready",
+        "demand": 0,
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      {
         "id": "gemma-4-31b-it",
+        "object": "model",
+        "owned_by": "chat-ai",
+        "created": 1777986871,
         "name": "Gemma 4 31B Instruct",
+        "status": "ready",
+        "demand": 0,
         "input": [
           "text",
           "image"
         ],
-        "created": 1791347340,
-        "object": "model",
-        "status": "ready",
         "output": [
-          "text"
+          "text",
+          "thought"
         ]
       },
       {
-        "demand": 0,
+        "id": "glm-5.3",
+        "object": "model",
         "owned_by": "chat-ai",
-        "id": "qwen3.6-35b-a3b",
-        "name": "Qwen 3.6 35B A3B",
+        "created": 1793031766,
+        "name": "GLM 5.3",
+        "status": "ready",
+        "demand": 0,
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text",
+          "thought"
+        ]
+      },
+      {
+        "id": "glm-5.3-flash",
+        "object": "model",
+        "owned_by": "chat-ai",
+        "created": 1787908914,
+        "name": "GLM 5.3 Flash",
+        "status": "ready",
+        "demand": 0,
         "input": [
           "text",
-          "image"
+          "image",
+          "video"
         ],
-        "created": 1791347340,
-        "object": "model",
-        "status": "ready",
         "output": [
-          "text"
+          "text",
+          "thought"
         ]
       },
       {
-        "demand": 0,
-        "owned_by": "chat-ai",
         "id": "meta-llama-3.1-8b-instruct",
+        "object": "model",
+        "owned_by": "chat-ai",
+        "created": 1772676421,
         "name": "Meta Llama 3.1 8B Instruct",
+        "status": "ready",
+        "demand": 0,
         "input": [
           "text"
         ],
-        "created": 1791347340,
-        "object": "model",
-        "status": "ready",
         "output": [
           "text"
         ]
       },
       {
-        "demand": 0,
-        "owned_by": "chat-ai",
-        "id": "openai-gpt-oss-120b",
-        "name": "OpenAI GPT OSS 120B",
-        "input": [
-          "text"
-        ],
-        "created": 1791347340,
+        "id": "mistral-large-4-1t-a52b",
         "object": "model",
+        "owned_by": "chat-ai",
+        "created": 1793371638,
+        "name": "Mistral Large 4 1T A52B",
         "status": "ready",
+        "demand": 5,
+        "input": [
+          "text",
+          "image"
+        ],
         "output": [
-          "text"
+          "text",
+          "thought"
         ]
       },
       {
-        "demand": 0,
-        "owned_by": "chat-ai",
         "id": "qwen3-30b-a3b-instruct-2507",
+        "object": "model",
+        "owned_by": "chat-ai",
+        "created": 1772676429,
         "name": "Qwen 3 30B A3B Instruct 2507",
+        "status": "ready",
+        "demand": 0,
         "input": [
           "text"
         ],
-        "created": 1791347340,
-        "object": "model",
-        "status": "ready",
         "output": [
           "text"
+        ]
+      },
+      {
+        "id": "qwen3-coder-next",
+        "object": "model",
+        "owned_by": "chat-ai",
+        "created": 1782907374,
+        "name": "Qwen 3 Coder Next",
+        "status": "ready",
+        "demand": 0,
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      {
+        "id": "qwen3-omni-30b-a3b-instruct",
+        "object": "model",
+        "owned_by": "chat-ai",
+        "created": 1772676409,
+        "name": "Qwen 3 Omni 30B A3B Instruct",
+        "status": "ready",
+        "demand": 0,
+        "input": [
+          "text",
+          "image",
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      {
+        "id": "qwen3.5-397b-a17b",
+        "object": "model",
+        "owned_by": "chat-ai",
+        "created": 1776865347,
+        "name": "Qwen 3.5 397B A17B",
+        "status": "ready",
+        "demand": 3,
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text",
+          "thought"
+        ]
+      },
+      {
+        "id": "qwen3.6-35b-a3b",
+        "object": "model",
+        "owned_by": "chat-ai",
+        "created": 1777985923,
+        "name": "Qwen 3.6 35B A3B",
+        "status": "ready",
+        "demand": 0,
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      {
+        "id": "qwen3.8-27b",
+        "object": "model",
+        "owned_by": "chat-ai",
+        "created": 1787844341,
+        "name": "Qwen 3.8 27B",
+        "status": "ready",
+        "demand": 0,
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text",
+          "thought"
         ]
       }
     ]
   },
   "models": [
-    {
-      "id": "apertus-70b-instruct-2509",
-      "name": "Apertus 70B Instruct 2509",
-      "org": "Swiss AI",
-      "status": "ready",
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ],
-      "context_window": {
-        "display": "65k",
-        "tokens": 65000
-      },
-      "released": "Sep 2025",
-      "reasoning": {
-        "supported": false
-      },
-      "recommended": {
-        "temperature": 0.8,
-        "top_p": 0.9
-      },
-      "notes": {
-        "advantages": "Fully open-source, Multilingual"
-      }
-    },
     {
       "id": "deepseek-v4-flash-0731",
       "name": "DeepSeek V4 Flash 0731",
@@ -265,12 +250,14 @@
         "text"
       ],
       "output": [
-        "text"
+        "text",
+        "thought"
       ],
       "context_window": {
         "display": "1M",
         "tokens": 1000000
       },
+      "context_source": "docs",
       "released": "Jul 2026",
       "reasoning": {
         "supported": true,
@@ -306,9 +293,51 @@
       }
     },
     {
-      "id": "devstral-2-123b-instruct-2512",
-      "name": "Devstral 2 123B Instruct 2512",
-      "org": "Mistral",
+      "id": "deepseek-v4.1-flash-1017",
+      "name": "DeepSeek V4.1 Flash 1017",
+      "status": "ready",
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text",
+        "thought"
+      ],
+      "context_window": {
+        "display": "1,048,576",
+        "tokens": 1048576
+      },
+      "context_source": "curated",
+      "reasoning": {
+        "supported": true,
+        "toggle": {
+          "param": "thinking.type",
+          "values": [
+            "enabled",
+            "disabled"
+          ],
+          "default": "disabled",
+          "note": "V4.1 serves thinking off by default (unlike V4)"
+        },
+        "effort": {
+          "param": "reasoning_effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default": "high"
+        },
+        "sources": [
+          "https://api-docs.deepseek.com/guides/thinking_mode/",
+          "https://amd-aim.github.io/radeon-cloud-docs/models/deepseek-v4-1-flash/"
+        ]
+      }
+    },
+    {
+      "id": "eurollm-22b-instruct-2512",
+      "name": "EuroLLM 22B Instruct 2512",
       "status": "ready",
       "input": [
         "text"
@@ -317,15 +346,13 @@
         "text"
       ],
       "context_window": {
-        "display": "256K",
-        "tokens": 256000
+        "display": "32k",
+        "tokens": 32000
       },
-      "released": "Dec 2025",
+      "context_source": "curated",
       "reasoning": {
-        "supported": false
-      },
-      "notes": {
-        "advantages": "Coding, agentic tasks"
+        "supported": false,
+        "note": "dense multilingual model, text-only output, no reasoning switch"
       }
     },
     {
@@ -338,18 +365,70 @@
         "image"
       ],
       "output": [
-        "text"
+        "text",
+        "thought"
       ],
       "context_window": {
         "display": "256k",
         "tokens": 256000
       },
+      "context_source": "docs",
       "released": "Apr 2026",
       "reasoning": {
         "supported": false
       },
       "notes": {
         "advantages": "Vision, great overall performance"
+      }
+    },
+    {
+      "id": "glm-5.3",
+      "name": "GLM 5.3 Flash",
+      "org": "Z.ai",
+      "status": "ready",
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text",
+        "thought"
+      ],
+      "context_window": {
+        "display": "1M",
+        "tokens": 1000000
+      },
+      "context_source": "docs",
+      "released": "Feb 2026",
+      "reasoning": {
+        "supported": true,
+        "toggle": {
+          "param": "thinking.type",
+          "values": [
+            "enabled"
+          ],
+          "default": "enabled",
+          "note": "forced thinking — cannot be disabled"
+        },
+        "effort": {
+          "param": "reasoning_effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default": "max"
+        },
+        "sources": [
+          "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+          "https://huggingface.co/zai-org/GLM-5.3-Flash"
+        ]
+      },
+      "recommended": {
+        "temperature": 1,
+        "top_p": 0.95
+      },
+      "notes": {
+        "advantages": "Multimodal, great coding & agentic performance"
       }
     },
     {
@@ -363,12 +442,14 @@
         "video"
       ],
       "output": [
-        "text"
+        "text",
+        "thought"
       ],
       "context_window": {
         "display": "1M",
         "tokens": 1000000
       },
+      "context_source": "docs",
       "released": "Feb 2026",
       "reasoning": {
         "supported": true,
@@ -417,6 +498,7 @@
         "display": "128k",
         "tokens": 128000
       },
+      "context_source": "docs",
       "released": "Jul 2024",
       "reasoning": {
         "supported": false
@@ -426,44 +508,22 @@
       }
     },
     {
-      "id": "mistral-medium-3.5-128b",
-      "name": "Mistral Medium 3.5 128B",
-      "org": "Mistral",
+      "id": "mistral-large-4-1t-a52b",
+      "name": "Mistral Large 4 1T A52B",
       "status": "ready",
       "input": [
-        "text"
+        "text",
+        "image"
       ],
       "output": [
-        "text"
+        "text",
+        "thought"
       ],
       "context_window": {
-        "display": "256K",
-        "tokens": 256000
+        "display": "1M",
+        "tokens": 1000000
       },
-      "released": "Apr 2026",
-      "reasoning": {
-        "supported": false
-      },
-      "notes": {
-        "advantages": "Great overall performance"
-      }
-    },
-    {
-      "id": "openai-gpt-oss-120b",
-      "name": "GPT OSS 120B",
-      "org": "OpenAI",
-      "status": "ready",
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ],
-      "context_window": {
-        "display": "128k",
-        "tokens": 128000
-      },
-      "released": "Aug 2025",
+      "context_source": "curated",
       "reasoning": {
         "supported": true,
         "effort": {
@@ -473,15 +533,14 @@
             "medium",
             "high"
           ],
-          "default": "medium"
+          "default": "high",
+          "note": "no none/minimal/max on Large 4 — Mistral-specific ladder"
         },
         "sources": [
-          "https://platform.openai.com/docs/guides/reasoning",
-          "https://huggingface.co/openai/gpt-oss-120b"
+          "https://docs.mistral.ai/inference/conversations/reasoning",
+          "https://docs.mistral.ai/models/mistral-large",
+          "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B-NVFP4"
         ]
-      },
-      "notes": {
-        "advantages": "Great overall performance, fast"
       }
     },
     {
@@ -499,6 +558,7 @@
         "display": "256k",
         "tokens": 256000
       },
+      "context_source": "docs",
       "released": "Jul 2025",
       "reasoning": {
         "supported": false,
@@ -527,6 +587,7 @@
         "display": "256k",
         "tokens": 256000
       },
+      "context_source": "docs",
       "released": "Feb 2026",
       "reasoning": {
         "supported": false,
@@ -553,6 +614,7 @@
         "display": "256k",
         "tokens": 256000
       },
+      "context_source": "docs",
       "released": "Sep 2025",
       "reasoning": {
         "supported": false,
@@ -579,6 +641,7 @@
         "display": "256K",
         "tokens": 256000
       },
+      "context_source": "docs",
       "released": "Feb 2026",
       "reasoning": {
         "supported": true,
@@ -617,6 +680,7 @@
         "display": "262K",
         "tokens": 262000
       },
+      "context_source": "docs",
       "released": "Apr 2026",
       "reasoning": {
         "supported": true,
@@ -645,15 +709,19 @@
       "org": "Alibaba Cloud",
       "status": "ready",
       "input": [
-        "text"
+        "text",
+        "image",
+        "video"
       ],
       "output": [
-        "text"
+        "text",
+        "thought"
       ],
       "context_window": {
         "display": "262K",
         "tokens": 262000
       },
+      "context_source": "docs",
       "released": "Aug 2026",
       "reasoning": {
         "supported": true,

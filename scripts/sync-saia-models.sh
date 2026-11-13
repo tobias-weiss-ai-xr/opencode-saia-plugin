@@ -71,23 +71,26 @@ fact_for() {
 }
 
 # Taste: output limits + cost/latency estimates (id|output_tokens|cost_per_1k|latency)
+# Costs must stay consistent with get_cost_per_1k_tokens() in src/generate-saia-config.sh.
+# ORDER is irrelevant here (exact-id match), but values must match the live SAIA catalog.
 TASTE=(
-    "apertus-70b-instruct-2509|8192|0.025|slow"
     "deepseek-v4-flash-0731|32768|0.008|fast"
-    "devstral-2-123b-instruct-2512|16384|0.075|slow"
+    "deepseek-v4.1-flash-1017|32768|0.008|fast"
+    "eurollm-22b-instruct-2512|8192|0.012|moderate"
     "gemma-4-31b-it|8192|0.012|moderate"
-    "glm-5.3-flash|32768|0.015|fast"
+    "glm-5.3|32768|0.018|moderate"
+    "glm-5.3-flash|32768|0.008|fast"
     "meta-llama-3.1-8b-instruct|4096|0.003|fast"
-    "mistral-medium-3.5-128b|8192|0.075|slow"
-    "openai-gpt-oss-120b|8192|0.075|slow"
+    "mistral-large-4-1t-a52b|32768|0.150|very-slow"
     "qwen3-30b-a3b-instruct-2507|16384|0.018|moderate"
-    "qwen3-coder-next|16384|0.015|fast"
+    "qwen3-coder-next|16384|0.018|fast"
     "qwen3-omni-30b-a3b-instruct|4096|0.018|moderate"
     "qwen3.5-397b-a17b|32768|0.125|very-slow"
     "qwen3.6-35b-a3b|16384|0.018|moderate"
-    "qwen3.8-27b|32768|0.006|moderate"
+    "qwen3.8-27b|32768|0.012|moderate"
 )
 TASTE_DEFAULT="16384|0.05|moderate"  # new/unknown SAIA models: sane defaults
+DEFAULT_CONTEXT=256000               # fallback context window for models without GWDG docs facts
 
 taste_for() {
     local want="$1" row
@@ -113,19 +116,19 @@ ALIASES=(
 categorize() {
     local id="$1"
     case "$id" in
-        *thinking*|*r1*|qwen3.5-*|qwen3.6-35b-a3b|qwen3.8-27b)
+        *thinking*|*r1*|qwen3.5-*|qwen3.6-35b-a3b|qwen3.8-27b|deepseek-v4*)
             echo "reasoning"
             ;;
         *coder*)
             echo "coder"
             ;;
-        *omni*|*vl-*|*vision*|internvl*)
+        *omni*|*vl-*|*vision*|internvl*|gemma-*)
             echo "vision"
             ;;
-        devstral*|mistral-medium*|glm-5.3-flash)
+        devstral*|mistral-medium*|glm-5.3*|mistral-large-4*)
             echo "agentic"
             ;;
-        *120b|*128b|*235b|*675b)
+        *1t*|*120b|*128b|*235b|*675b)
             echo "large-context"
             ;;
         *)
@@ -153,10 +156,11 @@ echo "$FINAL_MODELS" | while read -r model_id; do
     
     context=$(fact_for "$model_id" '.context_window.tokens')
     if [[ "$context" == "null" ]]; then
-        print_warn "No context-window facts for $model_id (skipping — update GWDG docs or the collector)"
-        continue
+        print_warn "No context-window facts for $model_id — using default ${DEFAULT_CONTEXT} (add to GWDG docs or collector later)"
+        context="$DEFAULT_CONTEXT"
     fi
     description=$(fact_for "$model_id" '.name + " (SAIA)"')
+    [[ "$description" == "null" || -z "$description" ]] && description="$model_id (SAIA)"
     reasoning=$(fact_for "$model_id" '.reasoning.supported == true | tostring')
     input_types=$(echo "$MODELS_JSON" | jq -r --arg id "$model_id" 'first(.data[] | select(.id == $id) | .input // ["text"]) | join(",")')
     recommended=$(fact_for "$model_id" '.recommended')

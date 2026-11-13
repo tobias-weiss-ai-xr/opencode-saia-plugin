@@ -1,0 +1,29 @@
+{
+  "_comment": "Curated context windows for live SAIA models that the GWDG docs table does not list yet (docs lag behind model launches). Same curation contract as reasoning-models.json: 'display' uses the docs notation (k/M), the collector parses it with the same rules, and any live model with NEITHER a docs row NOR an entry here is reported as an api_without_docs gap so it gets curated. Sources cite vendor model cards or serving docs. Once GWDG adds a model to the docs table, the docs value wins and the entry here becomes a dormant fallback — delete it when docs catch up.",
+  "entries": [
+    {
+      "prefix": "deepseek-v4.1-flash",
+      "display": "1,048,576",
+      "sources": [
+        "https://amd-aim.github.io/radeon-cloud-docs/models/deepseek-v4-1-flash/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/01/deepseek-v4-pro-v4-flash-v4.1-flash-on-sagemaker-jumpstart/"
+      ]
+    },
+    {
+      "prefix": "eurollm-22b-instruct",
+      "display": "32k",
+      "sources": [
+        "https://huggingface.co/utter-project/EuroLLM-22B-Instruct-2512",
+        "https://arxiv.org/pdf/2602.05879v1.pdf"
+      ]
+    },
+    {
+      "prefix": "mistral-large-4",
+      "display": "1M",
+      "sources": [
+        "https://docs.mistral.ai/models/mistral-large",
+        "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B-NVFP4"
+      ]
+    }
+  ]
+}

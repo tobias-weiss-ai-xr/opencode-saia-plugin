@@ -7,6 +7,11 @@
 //   2. GWDG docs table   https://docs.hpc.gwdg.de/.../models/index.html
 //                        → context window, release date, advantages/limitations,
 //                          recommended sampling parameters, organization
+//   2b. scripts/context-facts.json (committed, curated)
+//                        → context window for live models the docs table does
+//                          not list yet (docs lag behind model launches). Same
+//                          contract as the reasoning layer: an entry here or a
+//                          docs row is required, otherwise the model is a gap.
 //   3. scripts/reasoning-models.json (committed, curated)
 //                        → reasoning API params per model family. This is the
 //                          ONLY manual layer; any live model without a matching
@@ -136,10 +141,14 @@ export function matchDocsRow(id, docsRows) {
 }
 
 // Longest prefix wins so "qwen3.5-" is not shadowed by a shorter pattern.
-export function reasoningFor(id, entries) {
-  const entry = [...entries]
+export function longestPrefixEntry(id, entries) {
+  return [...entries]
     .sort((a, b) => b.prefix.length - a.prefix.length)
     .find((entry) => id === entry.prefix || id.startsWith(entry.prefix))
+}
+
+export function reasoningFor(id, entries) {
+  const entry = longestPrefixEntry(id, entries)
   if (!entry) return { supported: null }
   const reasoning = { supported: entry.supported }
   for (const key of ["toggle", "effort", "note", "sources"]) {
@@ -148,9 +157,19 @@ export function reasoningFor(id, entries) {
   return reasoning
 }
 
-// Merge live API models with parsed docs rows and curated reasoning entries.
-// Pure: no network, no fs — the test suite drives this directly.
-export function buildCatalog({ liveModels, docsHtml = "", reasoningEntries = [] }) {
+// Curated context fallback: same longest-prefix contract as reasoningFor.
+export function contextFor(id, entries = []) {
+  const entry = longestPrefixEntry(id, entries)
+  if (!entry) return undefined
+  return { display: entry.display, tokens: parseContextWindow(entry.display), sources: entry.sources }
+}
+
+// Merge live API models with parsed docs rows and curated reasoning/context
+// entries. Pure: no network, no fs — the test suite drives this directly.
+// Provenance: context_window stays the plain {display, tokens} pair; where the
+// value came from is recorded in the sibling `context_source` field
+// ("docs" | "curated" | null).
+export function buildCatalog({ liveModels, docsHtml = "", reasoningEntries = [], contextEntries = [] }) {
   const gaps = { api_without_docs: [], docs_without_api: [], reasoning_unknown: [] }
   const docsRows = docsHtml ? parseDocsTables(docsHtml) : []
 
@@ -158,8 +177,9 @@ export function buildCatalog({ liveModels, docsHtml = "", reasoningEntries = [] 
   const usedDocsRows = new Set()
   for (const model of [...liveModels].sort((a, b) => String(a.id).localeCompare(String(b.id)))) {
     const docs = matchDocsRow(model.id, docsRows)
-    if (!docs) gaps.api_without_docs.push(model.id)
-    else usedDocsRows.add(docs)
+    const curated = contextFor(model.id, contextEntries)
+    if (docs) usedDocsRows.add(docs)
+    else if (!curated) gaps.api_without_docs.push(model.id)
 
     const reasoning = reasoningFor(model.id, reasoningEntries)
     if (reasoning.supported === null) gaps.reasoning_unknown.push(model.id)
@@ -171,7 +191,8 @@ export function buildCatalog({ liveModels, docsHtml = "", reasoningEntries = [] 
       status: model.status ?? "ready",
       input: model.input ?? ["text"],
       output: model.output ?? ["text"],
-      context_window: docs?.context_window ?? { display: null, tokens: null },
+      context_window: docs?.context_window ?? (curated ? { display: curated.display, tokens: curated.tokens } : { display: null, tokens: null }),
+      context_source: docs ? "docs" : curated ? "curated" : null,
       released: docs?.released,
       reasoning,
       recommended: docs?.recommended,
@@ -189,6 +210,11 @@ export function buildCatalog({ liveModels, docsHtml = "", reasoningEntries = [] 
 
 async function loadReasoningEntries(scriptDir) {
   const raw = JSON.parse(await readFile(resolve(scriptDir, "reasoning-models.json"), "utf8"))
+  return raw.entries
+}
+
+async function loadContextEntries(scriptDir) {
+  const raw = JSON.parse(await readFile(resolve(scriptDir, "context-facts.json"), "utf8"))
   return raw.entries
 }
 
@@ -224,7 +250,8 @@ async function main() {
   }
 
   const reasoningEntries = await loadReasoningEntries(scriptDir)
-  const { models, gaps } = buildCatalog({ liveModels, docsHtml, reasoningEntries })
+  const contextEntries = await loadContextEntries(scriptDir)
+  const { models, gaps } = buildCatalog({ liveModels, docsHtml, reasoningEntries, contextEntries })
 
   const catalog = {
     generated_at: new Date().toISOString(),
@@ -232,6 +259,7 @@ async function main() {
       live_api: `${API_BASE}/models`,
       docs: DOCS_URL,
       reasoning: "scripts/reasoning-models.json (curated; see entry sources)",
+      context: "GWDG docs table, fallback scripts/context-facts.json (curated; see entry sources)",
       notes:
         "context_window.tokens is derived from the docs display value (k=1e3, M=1e6); the display string preserves the source. External (closed) models are excluded — the SAIA API does not serve them.",
     },

@@ -19,7 +19,7 @@
     "mymcp_*": "ask"
   },
   "formatter": {},
-  "model": "saia/glm-5.3-flash",
+  "model": "saia/deepseek-v4-flash-0731",
   "provider": {
     "saia": {
       "npm": "@ai-sdk/openai-compatible",
@@ -29,24 +29,21 @@
         "apiKey": "{env:SAIA_API_KEY}"
       },
       "models": {
-        "apertus-70b-instruct-2509": {
-          "name": "Apertus 70B Instruct 2509 (SAIA)",
-          "reasoning": false,
+        "deepseek-v4.1-flash-1017": {
+          "name": "DeepSeek V4.1 Flash 1017 (SAIA)",
+          "reasoning": true,
           "input": [
-            "text"
+            "text",
+            "image"
           ],
           "limit": {
-            "context": 65000,
-            "output": 8192
+            "context": 1048576,
+            "output": 32768
           },
           "metadata": {
-            "cost_per_1k_tokens": 0.025,
-            "estimated_latency": "slow",
-            "category": "general",
-            "recommended": {
-              "temperature": 0.8,
-              "top_p": 0.9
-            }
+            "cost_per_1k_tokens": 0.008,
+            "estimated_latency": "fast",
+            "category": "reasoning"
           }
         },
         "deepseek-v4-flash-0731": {
@@ -62,27 +59,27 @@
           "metadata": {
             "cost_per_1k_tokens": 0.008,
             "estimated_latency": "fast",
-            "category": "general",
+            "category": "reasoning",
             "recommended": {
               "temperature": 1,
               "top_p": 1
             }
           }
         },
-        "devstral-2-123b-instruct-2512": {
-          "name": "Devstral 2 123B Instruct 2512 (SAIA)",
+        "eurollm-22b-instruct-2512": {
+          "name": "EuroLLM 22B Instruct 2512 (SAIA)",
           "reasoning": false,
           "input": [
             "text"
           ],
           "limit": {
-            "context": 256000,
-            "output": 16384
+            "context": 32000,
+            "output": 8192
           },
           "metadata": {
-            "cost_per_1k_tokens": 0.075,
-            "estimated_latency": "slow",
-            "category": "agentic"
+            "cost_per_1k_tokens": 0.012,
+            "estimated_latency": "moderate",
+            "category": "general"
           }
         },
         "gemma-4-31b-it": {
@@ -99,7 +96,27 @@
           "metadata": {
             "cost_per_1k_tokens": 0.012,
             "estimated_latency": "moderate",
-            "category": "general"
+            "category": "vision"
+          }
+        },
+        "glm-5.3": {
+          "name": "GLM 5.3 Flash (SAIA)",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "limit": {
+            "context": 1000000,
+            "output": 32768
+          },
+          "metadata": {
+            "cost_per_1k_tokens": 0.018,
+            "estimated_latency": "moderate",
+            "category": "agentic",
+            "recommended": {
+              "temperature": 1,
+              "top_p": 0.95
+            }
           }
         },
         "glm-5.3-flash": {
@@ -115,7 +132,7 @@
             "output": 32768
           },
           "metadata": {
-            "cost_per_1k_tokens": 0.015,
+            "cost_per_1k_tokens": 0.008,
             "estimated_latency": "fast",
             "category": "agentic",
             "recommended": {
@@ -140,36 +157,21 @@
             "category": "general"
           }
         },
-        "mistral-medium-3.5-128b": {
-          "name": "Mistral Medium 3.5 128B (SAIA)",
-          "reasoning": false,
-          "input": [
-            "text"
-          ],
-          "limit": {
-            "context": 256000,
-            "output": 8192
-          },
-          "metadata": {
-            "cost_per_1k_tokens": 0.075,
-            "estimated_latency": "slow",
-            "category": "agentic"
-          }
-        },
-        "openai-gpt-oss-120b": {
-          "name": "GPT OSS 120B (SAIA)",
+        "mistral-large-4-1t-a52b": {
+          "name": "Mistral Large 4 1T A52B (SAIA)",
           "reasoning": true,
           "input": [
-            "text"
+            "text",
+            "image"
           ],
           "limit": {
-            "context": 128000,
-            "output": 8192
+            "context": 1000000,
+            "output": 32768
           },
           "metadata": {
-            "cost_per_1k_tokens": 0.075,
-            "estimated_latency": "slow",
-            "category": "large-context"
+            "cost_per_1k_tokens": 0.15,
+            "estimated_latency": "very-slow",
+            "category": "agentic"
           }
         },
         "qwen3-30b-a3b-instruct-2507": {
@@ -238,14 +240,16 @@
           "name": "Qwen 3.8 27B (SAIA)",
           "reasoning": true,
           "input": [
-            "text"
+            "text",
+            "image",
+            "video"
           ],
           "limit": {
             "context": 262000,
             "output": 32768
           },
           "metadata": {
-            "cost_per_1k_tokens": 0.006,
+            "cost_per_1k_tokens": 0.012,
             "estimated_latency": "moderate",
             "category": "reasoning",
             "recommended": {
@@ -265,7 +269,7 @@
             "output": 16384
           },
           "metadata": {
-            "cost_per_1k_tokens": 0.015,
+            "cost_per_1k_tokens": 0.018,
             "estimated_latency": "fast",
             "category": "coder"
           }
@@ -299,7 +303,7 @@
             "output": 16384
           },
           "metadata": {
-            "cost_per_1k_tokens": 0.015,
+            "cost_per_1k_tokens": 0.018,
             "estimated_latency": "fast",
             "category": "coder",
             "alias_of": "qwen3-coder-next"
@@ -353,14 +357,16 @@
           "name": "best-for-vision → qwen3.8-27b",
           "reasoning": true,
           "input": [
-            "text"
+            "text",
+            "image",
+            "video"
           ],
           "limit": {
             "context": 262000,
             "output": 32768
           },
           "metadata": {
-            "cost_per_1k_tokens": 0.006,
+            "cost_per_1k_tokens": 0.012,
             "estimated_latency": "moderate",
             "category": "reasoning",
             "alias_of": "qwen3.8-27b",
@@ -383,7 +389,7 @@
             "output": 32768
           },
           "metadata": {
-            "cost_per_1k_tokens": 0.015,
+            "cost_per_1k_tokens": 0.008,
             "estimated_latency": "fast",
             "category": "agentic",
             "alias_of": "glm-5.3-flash",
@@ -414,14 +420,16 @@
           "name": "fastest-reasoning → qwen3.8-27b",
           "reasoning": true,
           "input": [
-            "text"
+            "text",
+            "image",
+            "video"
           ],
           "limit": {
             "context": 262000,
             "output": 32768
           },
           "metadata": {
-            "cost_per_1k_tokens": 0.006,
+            "cost_per_1k_tokens": 0.012,
             "estimated_latency": "moderate",
             "category": "reasoning",
             "alias_of": "qwen3.8-27b",
@@ -444,7 +452,7 @@
           "metadata": {
             "cost_per_1k_tokens": 0.008,
             "estimated_latency": "fast",
-            "category": "general",
+            "category": "reasoning",
             "alias_of": "deepseek-v4-flash-0731",
             "recommended": {
               "temperature": 1,
@@ -455,5 +463,5 @@
       }
     }
   },
-  "last_updated": "2026-08-13T17:59:53Z"
+  "last_updated": "2026-08-14T12:00:00Z"
 }

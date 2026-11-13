@@ -20,7 +20,7 @@ const modelsSection = readme.match(/## Available Models([\s\S]*?)(?=### Model Al
 
 function readmeRows() {
   const rows = new Map()
-  for (const [, id, contextDisplay] of modelsSection.matchAll(/^\| `saia\/([^`]+)` \| (\d+K|1M) \|/gm)) {
+  for (const [, id, contextDisplay] of modelsSection.matchAll(/^\| `saia\/([^`]+)` \| (\d+K|1M|\d+) \|/gm)) {
     rows.set(id, parseContextWindow(contextDisplay))
   }
   return rows

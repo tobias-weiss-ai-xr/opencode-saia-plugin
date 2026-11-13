@@ -43,7 +43,7 @@ test("US-H2: sync script carries taste, not facts-as-literals", () => {
 })
 
 test("US-H3: shell entry points parse", () => {
-  for (const script of ["scripts/sync-saia-models.sh", "src/generate-saia-config.sh"]) {
+  for (const script of ["scripts/sync-saia-models.sh", "scripts/check-model-drift.sh", "src/generate-saia-config.sh"]) {
     execFileSync("bash", ["-n", new URL(`../${script}`, import.meta.url).pathname], { stdio: "pipe" })
   }
 })

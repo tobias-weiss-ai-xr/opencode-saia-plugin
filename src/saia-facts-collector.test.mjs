@@ -25,6 +25,7 @@ import {
   nameAliases,
   matchDocsRow,
   reasoningFor,
+  contextFor,
   buildCatalog,
 } from "../scripts/collect-saia-model-info.mjs"
 
@@ -79,6 +80,34 @@ test("US-C4: reasoning entries resolve by longest prefix, unknown → null", () 
     effort: { reasoning_effort: ["low", "high", "max"] },
   })
   assert.deepEqual(reasoningFor("totally-new-model", entries), { supported: null })
+})
+
+test("US-C6: curated context fills docs gaps and records provenance", () => {
+  const liveModels = [
+    { id: "mistral-large-4-1t-a52b", name: "Mistral Large 4 1T A52B", input: ["text", "image"], output: ["text", "thought"], status: "ready" },
+    { id: "brand-new-model", name: "Brand New", input: ["text"], output: ["text"], status: "ready" },
+  ]
+  const contextEntries = [
+    { prefix: "mistral-large-4", display: "1M", sources: ["https://docs.mistral.ai/models/mistral-large"] },
+  ]
+  const { models, gaps } = buildCatalog({
+    liveModels,
+    reasoningEntries: [{ prefix: "mistral-", supported: true }],
+    contextEntries,
+  })
+
+  const [fresh, mistral] = models
+
+  // curated context parsed with the docs rules, provenance recorded
+  assert.deepEqual(mistral.context_window, { display: "1M", tokens: 1_000_000 })
+  assert.equal(mistral.context_source, "curated")
+  // curated context satisfies the api_without_docs gap for the curated model
+  assert.ok(!gaps.api_without_docs.includes("mistral-large-4-1t-a52b"))
+
+  // neither docs nor curated: facts stay null and the gap is reported
+  assert.deepEqual(fresh.context_window, { display: null, tokens: null })
+  assert.equal(fresh.context_source, null)
+  assert.deepEqual(gaps.api_without_docs, ["brand-new-model"])
 })
 
 test("US-C5: buildCatalog merges all three sources and reports every gap honestly", () => {
