@@ -12,7 +12,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 import { execFileSync } from "node:child_process"
-import { readdirSync, readFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync } from "node:fs"
 
 const RETIRED_IDS = ["glm-4.7", "qwen3.8-2.4t-a95b", "qwen3.5-122b-a10b", "qwen3.6-27b", "medgemma-27b-it"]
 
@@ -59,7 +59,18 @@ test("US-H2: sync script carries taste, not facts-as-literals", () => {
 })
 
 test("US-H3: shell entry points parse", () => {
-  for (const script of ["scripts/sync-saia-models.sh", "scripts/check-model-drift.sh", "src/generate-saia-config.sh"]) {
+  // Glob everything — sync-config.sh shipped unparseable for months precisely
+  // because an explicit list forgot it.
+  const scripts = ["scripts", "src"]
+    .flatMap((dir) =>
+      readdirSync(new URL(`../${dir}`, import.meta.url))
+        .filter((name) => name.endsWith(".sh"))
+        .map((name) => `${dir}/${name}`),
+    )
+    .concat(["install.sh", "prepare-release.sh"])
+    .filter((path) => existsSync(new URL(`../${path}`, import.meta.url)))
+  assert.ok(scripts.length >= 10, `expected a healthy set of shell scripts, found ${scripts.length}`)
+  for (const script of scripts) {
     execFileSync("bash", ["-n", new URL(`../${script}`, import.meta.url).pathname], { stdio: "pipe" })
   }
 })

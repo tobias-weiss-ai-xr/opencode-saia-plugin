@@ -29,7 +29,6 @@ fi
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
 NC='\033[0m'
 
 print_info() { echo -e "${GREEN}[INFO]${NC} $1"; }
@@ -191,7 +190,7 @@ get_cost_per_1k_tokens() {
         *flash*)                        echo "0.008" ;;  # flash tier: GLM 5.3 Flash, DeepSeek V4/V4.1 Flash
         *coder*)                        echo "0.018" ;;  # agentic coder: Qwen 3 Coder Next (30B A3B)
         *35b-a3b*|*30b*|*glm-5.3*)      echo "0.018" ;;  # Qwen 3.6 35B-A3B, Qwen 3 / Omni 30B-A3B, GLM 5.3 (non-flash)
-        *27b*|*31b*|*32b*|*teuken*|*gemma-3-27b*|*eurollm*)
+        *27b*|*31b*|*32b*|*teuken*|*eurollm*)
                                         echo "0.012" ;;  # 22B/27B/31B/32B dense tier: EuroLLM 22B, Qwen 3.8 27B, Gemma 4 31B, Teuken
         *70b*)                          echo "0.025" ;;  # ~$25/1M 70B dense: Apertus 70B, SauerkrautLM
         *-8b*)                          echo "0.003" ;;  # ~$3/1M small: Llama 3.1 8B
@@ -254,7 +253,8 @@ include_in_profile() {
 
 include_in_profile_production() {
     local id="$1"
-    local cat=$(categorize "$id")
+    local cat
+    cat=$(categorize "$id")
 
     # Production: Highest quality models for critical work
     case "$id" in
@@ -275,7 +275,8 @@ include_in_profile_production() {
 
 include_in_profile_development() {
     local id="$1"
-    local cat=$(categorize "$id")
+    local cat
+    cat=$(categorize "$id")
 
     # Development: Balanced models for active development
     case "$id" in

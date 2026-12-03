@@ -4,7 +4,6 @@ set -euo pipefail
 # Plugin Auto-Update Script
 # Checks for updates and supports rollback
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG_DIR="${OPENCODE_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/opencode}"
 PLUGIN_ROOT="$CONFIG_DIR/plugins"
 PLUGIN_DIR="$PLUGIN_ROOT/saia"
@@ -64,7 +63,8 @@ check_version() {
 
 do_update() {
     mkdir -p "$BACKUP_DIR"
-    local backup_path="$BACKUP_DIR/pre-$(date +%Y%m%d-%H%M%S)"
+    local backup_path
+    backup_path="$BACKUP_DIR/pre-$(date +%Y%m%d-%H%M%S)"
     print_info "Backing up current plugin to $backup_path"
     if [[ -d "$PLUGIN_DIR" ]]; then
         mkdir -p "$backup_path"
@@ -73,7 +73,8 @@ do_update() {
         print_success "Backup saved"
     fi
     print_info "Downloading latest from $REMOTE_URL"
-    local tmpdir=$(mktemp -d)
+    local tmpdir
+    tmpdir=$(mktemp -d)
     curl -fsSL "${REMOTE_URL}/archive/main.tar.gz" | tar xz -C "$tmpdir"
     local source_dir
     source_dir=""
@@ -99,7 +100,8 @@ do_rollback() {
         print_error "No backups found"
         exit 1
     fi
-    local latest_backup=$(ls -t "$BACKUP_DIR" | head -1)
+    local latest_backup
+    latest_backup=$(ls -t "$BACKUP_DIR" | head -1)
     if [[ -z "$latest_backup" ]]; then
         print_error "No backups found"
         exit 1
