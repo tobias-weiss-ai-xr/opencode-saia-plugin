@@ -5,15 +5,12 @@
   "type": "module",
   "main": "./src/saia.ts",
   "bin": {
-    "opencode-saia-plugin": "./reconcile-opencode-models.mjs",
     "generate-saia-config": "./src/generate-saia-config.sh",
     "copy-saia-config": "./src/copy-saia-config.sh",
     "validate-saia-config": "./src/validate-config.sh",
-    "setup-saia-wizard": "./src/setup-wizard.sh",
-    "reconcile-opencode-models": "./src/reconcile-opencode-models.sh"
+    "setup-saia-wizard": "./src/setup-wizard.sh"
   },
   "files": [
-    "reconcile-opencode-models.mjs",
     "src/",
     "schema/",
     ".opencode/",
@@ -65,5 +62,12 @@
     "tsx": "4.23.12",
     "typescript": "5.8.2"
   },
-  "packageManager": "bun@1.3.11"
+  "packageManager": "bun@1.3.11",
+  "overrides": {
+    "@opencode/plugin": {
+      "@opentui/core": "$@opentui/core",
+      "@opentui/solid": "$@opentui/solid",
+      "@opentui/keymap": "$@opentui/keymap"
+    }
+  }
 }

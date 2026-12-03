@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-13T11:34:45.785Z",
+  "generated_at": "2026-12-03T11:41:20.277Z",
   "sources": {
     "live_api": "https://chat-ai.academiccloud.de/v1/models",
     "docs": "https://docs.hpc.gwdg.de/services/ai-services/chat-ai/models/index.html",
@@ -81,7 +81,7 @@
         "created": 1793031766,
         "name": "GLM 5.3",
         "status": "ready",
-        "demand": 0,
+        "demand": 3,
         "input": [
           "text"
         ],
@@ -97,7 +97,7 @@
         "created": 1787908914,
         "name": "GLM 5.3 Flash",
         "status": "ready",
-        "demand": 0,
+        "demand": 3,
         "input": [
           "text",
           "image",
@@ -130,7 +130,7 @@
         "created": 1793371638,
         "name": "Mistral Large 4 1T A52B",
         "status": "ready",
-        "demand": 5,
+        "demand": 6,
         "input": [
           "text",
           "image"
