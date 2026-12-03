@@ -255,12 +255,22 @@ function inferTaskType(explicit?: string): string {
 }
 
 /** Get recommended model based on usage and context */
-export async function getRecommendedModel(availableModels: string[]): Promise<string> {
-  const prefs = await getPreferences()
-  const context = await getContext()
+export async function getRecommendedModel(
+  availableModels: string[],
+  dependencies: {
+    getPreferences?: typeof getPreferences
+    getContext?: typeof getContext
+  } = {},
+): Promise<string> {
+  const prefs = await (dependencies.getPreferences ?? getPreferences)()
+  const context = await (dependencies.getContext ?? getContext)()
 
   if (prefs.favoriteModel) {
     return prefs.favoriteModel
+  }
+
+  if (typeof context.preferredModel === "string" && context.preferredModel) {
+    return context.preferredModel
   }
 
   // Fallback: shipped default if available, else first model

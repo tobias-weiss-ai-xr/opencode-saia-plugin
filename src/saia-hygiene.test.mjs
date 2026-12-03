@@ -63,3 +63,26 @@ test("US-H3: shell entry points parse", () => {
     execFileSync("bash", ["-n", new URL(`../${script}`, import.meta.url).pathname], { stdio: "pipe" })
   }
 })
+
+// US-H4: the hand-curated metadata functions in generate-saia-config.sh must
+// route model ids by their size markers. Regression: unanchored *8b*/*7b* globs
+// also matched "...-128b" ids, putting 120B+ models in the 8B cost/latency
+// buckets (0.003 vs 0.075, fast vs moderate).
+test("US-H4: metadata buckets anchor size globs and rank 128B ids correctly", () => {
+  const script = new URL("../src/generate-saia-config.sh", import.meta.url).pathname
+  // Source only the metadata functions — the script's main body must not run.
+  const functions = ["get_cost_per_1k_tokens", "get_estimated_latency_ms", "get_recommended_for"]
+    .map((fn) => execFileSync("sed", [`-n`, `/^${fn}()/,/^}/p`, script], { encoding: "utf8" }))
+    .join("\n")
+  assert.ok(functions.includes("get_recommended_for()"), "failed to extract metadata functions")
+
+  const bucket = (fn, id) =>
+    execFileSync("bash", ["-c", `${functions}\n${fn} "${id}"`], { encoding: "utf8" }).trim()
+
+  assert.equal(bucket("get_cost_per_1k_tokens", "meta-llama-3.1-8b-instruct"), "0.003", "8B ids keep the small bucket")
+  assert.equal(bucket("get_cost_per_1k_tokens", "acme-128b-instruct"), "0.075", "128B ids must not fall into the 8B cost bucket")
+  assert.equal(bucket("get_estimated_latency_ms", "acme-128b-instruct"), "moderate", "128B ids must not get 8B latency")
+  assert.equal(bucket("get_estimated_latency_ms", "meta-llama-3.1-8b-instruct"), "fast", "8B ids keep fast latency")
+  assert.notEqual(bucket("get_recommended_for", "acme-128b-instruct"), "quick-edits,summarization,cost-optimization", "128B ids must not get the 8B use-case recommendation")
+  assert.equal(bucket("get_cost_per_1k_tokens", "qwen3.5-397b-a17b"), "0.125", "flagship 397B bucket")
+})
