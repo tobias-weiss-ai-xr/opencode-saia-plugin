@@ -9,7 +9,7 @@
 import type { Config, Hooks, Plugin, PluginInput } from "@opencode-ai/plugin"
 import type { Plugin as V2Plugin } from "@opencode/plugin"
 
-import * as memory from "./saia-memory.ts"
+import * as memory from "./saia-memory.js"
 import {
   SAIA_API_KEY_PLACEHOLDER,
   decorateSaiaConfig,
