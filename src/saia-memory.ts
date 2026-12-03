@@ -157,7 +157,7 @@ export async function logUsage(modelId: string, taskType?: string, latencyMs?: n
 
 /** Update metrics for a model */
 export async function updateMetrics(modelId: string, success: boolean, latencyMs?: number): Promise<void> {
-  ensureCacheDir()
+  await ensureCacheDir()
 
   try {
     const fs = await import("node:fs/promises")
@@ -263,9 +263,9 @@ export async function getRecommendedModel(availableModels: string[]): Promise<st
     return prefs.favoriteModel
   }
 
-  // Fallback: pick glm-4.7 if available, else first model
-  if (availableModels.includes("glm-4.7")) {
-    return "glm-4.7"
+  // Fallback: shipped default if available, else first model
+  if (availableModels.includes("deepseek-v4-flash-0731")) {
+    return "deepseek-v4-flash-0731"
   }
 
   return availableModels[0] || "unknown"

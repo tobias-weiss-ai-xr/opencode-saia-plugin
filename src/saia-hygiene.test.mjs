@@ -12,7 +12,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 import { execFileSync } from "node:child_process"
-import { readFileSync } from "node:fs"
+import { readdirSync, readFileSync } from "node:fs"
 
 const RETIRED_IDS = ["glm-4.7", "qwen3.8-2.4t-a95b", "qwen3.5-122b-a10b", "qwen3.6-27b", "medgemma-27b-it"]
 
@@ -25,11 +25,27 @@ const SHIPPED_SURFACES = [
   "README.md",
 ]
 
+// Runtime sources are scanned too (the epic covers "runtime code"), but
+// comments legitimately mention retired ids as historical context.
+// Tests stay out — they reference retired ids on purpose.
+const RUNTIME_SOURCES = readdirSync(new URL("../src", import.meta.url))
+  .filter((name) => /\.(ts|mjs|js|tsx)$/.test(name) && !/\.test\./.test(name))
+  .sort()
+  .map((name) => `src/${name}`)
+
 test("US-H1: no shipped surface mentions a retired model", () => {
   for (const path of SHIPPED_SURFACES) {
     const content = readFileSync(new URL(`../${path}`, import.meta.url), "utf8")
     for (const id of RETIRED_IDS) {
       assert.ok(!content.includes(id), `${path} still references retired model ${id}`)
+    }
+  }
+  for (const path of RUNTIME_SOURCES) {
+    const content = readFileSync(new URL(`../${path}`, import.meta.url), "utf8")
+    // Strip comments before scanning — a comment about a retired model is history, not a recommendation
+    const code = content.replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "")
+    for (const id of RETIRED_IDS) {
+      assert.ok(!code.includes(id), `${path} still references retired model ${id} in code`)
     }
   }
 })

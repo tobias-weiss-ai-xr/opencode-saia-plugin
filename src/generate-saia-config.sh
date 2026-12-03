@@ -194,8 +194,8 @@ get_cost_per_1k_tokens() {
         *27b*|*31b*|*32b*|*teuken*|*gemma-3-27b*|*eurollm*)
                                         echo "0.012" ;;  # 22B/27B/31B/32B dense tier: EuroLLM 22B, Qwen 3.8 27B, Gemma 4 31B, Teuken
         *70b*)                          echo "0.025" ;;  # ~$25/1M 70B dense: Apertus 70B, SauerkrautLM
-        *8b*)                           echo "0.003" ;;  # ~$3/1M small: Llama 3.1 8B
-        *7b*)                           echo "0.006" ;;  # ~$6/1M small: 7B
+        *-8b*)                          echo "0.003" ;;  # ~$3/1M small: Llama 3.1 8B
+        *-7b*)                          echo "0.006" ;;  # ~$6/1M small: 7B
         *)                              echo "0.015" ;;  # default estimate
     esac
 }
@@ -203,7 +203,7 @@ get_cost_per_1k_tokens() {
 get_estimated_latency_ms() {
     local id="$1"
     case "$id" in
-        *8b*|*7b*)                 echo "fast" ;;    # <100ms TTFT
+        *-8b*|*-7b*)               echo "fast" ;;    # <100ms TTFT
         *27b*|eurollm*|deepseek-v4-flash*) echo "moderate" ;; # ~150ms
         *31b*|*32b*)              echo "moderate" ;; # ~180ms
         *35b-a3b*|*30b*|*128b*)    echo "moderate" ;; # ~200ms
@@ -226,7 +226,7 @@ get_recommended_for() {
         medical*)                echo "medical-qa,healthcare,biomedical" ;;
         qwen3.5-397b*)           echo "complex-reasoning,high-quality-writing" ;;
         qwen3.5-122b*)           echo "balanced-response,fast-reasoning" ;;
-        *8b*)                    echo "quick-edits,summarization,cost-optimization" ;;
+        *-8b*)                   echo "quick-edits,summarization,cost-optimization" ;;
         *70b*|*120b*)            echo "large-context,document-analysis,complex-tasks" ;;
         *)                       echo "general-purpose,chat,daily-tasks" ;;
     esac
