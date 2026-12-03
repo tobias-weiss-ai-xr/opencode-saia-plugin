@@ -85,7 +85,8 @@ re-exports the runtime plugin at `plugins/saia/saia.ts`.
    the TUI quota footer
 7. **Usage/metrics recorded** to `~/.cache/saia/`
 8. **Static `opencode.json`** (installed by `install.sh`) remains as the
-   no-plugin fallback; `reconcile-opencode-models.sh` prunes stale ids from it
+   no-plugin fallback; `scripts/sync-saia-models.sh` regenerates it from the
+   live catalogue and `scripts/check-model-drift.sh` gates drift in CI
 
 
 ## Data Storage

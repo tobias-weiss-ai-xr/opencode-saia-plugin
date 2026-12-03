@@ -21,6 +21,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 import { readFileSync } from "node:fs"
+import { execFileSync } from "node:child_process"
 
 const config = JSON.parse(readFileSync(new URL("../opencode.json", import.meta.url), "utf8"))
 const facts = JSON.parse(readFileSync(new URL("../data/saia-models.json", import.meta.url), "utf8"))
@@ -81,5 +82,12 @@ test("US-D5: reasoning flags and recommended sampling mirror the facts file", ()
         `${model.id}: vendor-recommended sampling drifted`,
       )
     }
+  }
+})
+
+test("US-D6: shipped configs pass validate-config.sh (schema gate)", () => {
+  // validate-config.sh is jq-based by design (no ajv dependency required)
+  for (const config of ["opencode.json", "src/opencode-saia.json"]) {
+    execFileSync("bash", [new URL("../src/validate-config.sh", import.meta.url).pathname, new URL(`../${config}`, import.meta.url).pathname], { stdio: "pipe" })
   }
 })

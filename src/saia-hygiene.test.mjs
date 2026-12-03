@@ -28,8 +28,14 @@ const SHIPPED_SURFACES = [
 // Runtime sources are scanned too (the epic covers "runtime code"), but
 // comments legitimately mention retired ids as historical context.
 // Tests stay out — they reference retired ids on purpose.
+// Shell scripts are included (ab-test.sh once shipped a model id that does
+// not exist in the live catalogue); their comments are # lines.
 const RUNTIME_SOURCES = readdirSync(new URL("../src", import.meta.url))
   .filter((name) => /\.(ts|mjs|js|tsx)$/.test(name) && !/\.test\./.test(name))
+  .sort()
+  .map((name) => `src/${name}`)
+const RUNTIME_SHELL = readdirSync(new URL("../src", import.meta.url))
+  .filter((name) => name.endsWith(".sh"))
   .sort()
   .map((name) => `src/${name}`)
 
@@ -40,10 +46,10 @@ test("US-H1: no shipped surface mentions a retired model", () => {
       assert.ok(!content.includes(id), `${path} still references retired model ${id}`)
     }
   }
-  for (const path of RUNTIME_SOURCES) {
+  for (const path of [...RUNTIME_SOURCES, ...RUNTIME_SHELL]) {
     const content = readFileSync(new URL(`../${path}`, import.meta.url), "utf8")
     // Strip comments before scanning — a comment about a retired model is history, not a recommendation
-    const code = content.replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "")
+    const code = content.replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|\s)#.*$/gm, "$1")
     for (const id of RETIRED_IDS) {
       assert.ok(!code.includes(id), `${path} still references retired model ${id} in code`)
     }

@@ -5,7 +5,7 @@ set -euo pipefail
 # Randomly selects control or variant model for each session
 
 CONTROL_MODEL="saia/glm-5.3-flash"
-VARIANT_MODEL="saia/qwen3.5-35b-a3b"
+VARIANT_MODEL="saia/deepseek-v4-flash-0731"
 SPLIT=50
 
 GREEN='\033[0;32m'

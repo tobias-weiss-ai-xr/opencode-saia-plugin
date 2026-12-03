@@ -23,7 +23,7 @@ original roadmap is therefore already implemented.
 | JSON-schema config validation | `src/validate-config.sh`, `schema/opencode.schema.json` |
 | Interactive setup wizard | `src/setup-wizard.sh` |
 | Plugin self-update / release prep | `src/update-plugin.sh`, `prepare-release.sh` |
-| Model metadata derived from the live API | `src/saia-model-metadata.js`, `src/reconcile-opencode-models.sh` |
+| Model metadata derived from the live API | `src/saia-model-metadata.js` (runtime), `scripts/sync-saia-models.sh` (facts collector + taste), `scripts/check-model-drift.sh` |
 | Health / analytics / A-B / config-sync scripts | `src/health-report.sh`, `src/analytics-report.sh`, `src/ab-test.sh`, `src/sync-config.sh`, `src/merge-config.sh` |
 | One-command cross-platform installers | `install.sh`, `install.ps1` |
 
