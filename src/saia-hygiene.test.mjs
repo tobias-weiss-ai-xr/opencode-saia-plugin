@@ -103,3 +103,25 @@ test("US-H4: metadata buckets anchor size globs and rank 128B ids correctly", ()
   assert.notEqual(bucket("get_recommended_for", "acme-128b-instruct"), "quick-edits,summarization,cost-optimization", "128B ids must not get the 8B use-case recommendation")
   assert.equal(bucket("get_cost_per_1k_tokens", "qwen3.5-397b-a17b"), "0.125", "flagship 397B bucket")
 })
+
+test("US-H5: runtime manifest lists only files that exist", async () => {
+  // The installers copy exactly this list — a renamed or deleted file would
+  // make every install fail (same drift class as the dangling bin entries).
+  const { SAIA_RUNTIME_FILES, SAIA_PLUGIN_ROOT_FILES } = await import("./runtime-manifest.mjs")
+  assert.ok(SAIA_RUNTIME_FILES.length >= 10, "manifest suspiciously small")
+  for (const file of [...SAIA_RUNTIME_FILES, ...SAIA_PLUGIN_ROOT_FILES]) {
+    assert.ok(existsSync(new URL(`../src/${file}`, import.meta.url)), `manifest lists missing src/${file}`)
+  }
+  // reverse check: every *loadable* runtime module in src/ must be in the
+  // manifest, or installs would silently skip it. The src/*.sh utilities are
+  // repo-side tools (they resolve $SCRIPT_DIR-relative master configs) and
+  // are deliberately not installed.
+  for (const name of readdirSync(new URL("../src", import.meta.url))) {
+    if (!/\.(mjs|js|ts|tsx)$/.test(name) || /\.test\./.test(name)) continue
+    if (name === "saia-plugin.ts" || name === "saia-limits-tui.tsx") continue
+    assert.ok(
+      SAIA_RUNTIME_FILES.includes(name),
+      `src/${name} is not in SAIA_RUNTIME_FILES — installs would skip it`,
+    )
+  }
+})
