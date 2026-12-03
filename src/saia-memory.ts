@@ -344,7 +344,6 @@ export async function checkForNewModels(
   if (added.length > 0 || removed.length > 0) {
     console.log(`[SAIA Memory] Model changes detected: +${added.length} -${removed.length}`)
   }
-}
 
   return { added, removed }
 }

@@ -8,13 +8,11 @@ errors=0
 for f in src/*.test.mjs; do
   [ -f "$f" ] || continue
   echo "▶ $f"
-  if grep -qE "from ['\" ][\./]*\.(ts|tsx)['\" ]" "$f"; then
-    # Node's test with tsx transformer for TypeScript imports
-    node --import tsx --test "$f" || { errors=$((errors + 1)); echo "  ✗ FAIL"; }
-  elif grep -q "from ['\" ]bun:test['\" ]" "$f"; then
+  if grep -q "from ['\" ]bun:test['\" ]" "$f"; then
     bun test "$f" || { errors=$((errors + 1)); echo "  ✗ FAIL"; }
   else
-    node --test "$f" || { errors=$((errors + 1)); echo "  ✗ FAIL"; }
+  # node:test files that transitively load .ts need tsx
+    node --import tsx --test "$f" || { errors=$((errors + 1)); echo "  ✗ FAIL"; }
   fi
 done
 
