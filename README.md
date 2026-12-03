@@ -8,10 +8,10 @@ OpenCode plugin that adds all [SAIA](https://chat-ai.academiccloud.de) (GWDG Cha
 > `prompt.footer` slot (OpenCode 2.x) or `session_prompt_right` (1.x) and is
 > registered in both `cli.json` (`plugins`, v2) and `tui.json` (`plugin`, v1).
 
-**Repositories:** 
-- **Primary (active development):** [GitHub](https://github.com/tobias-weiss-ai-xr/opencode-saia-plugin)
-- **Legacy mirror:** [Codeberg](https://codeberg.org/graphwiz-ai/opencode-saia-plugin) (synced periodically, PRs welcome but development happens on GitHub)
-- **Original (reference):** [GitLab](https://gitlab-ce.gwdg.de/jlewis/opencode-saia-plugin) (jlewis/GWDG)
+**Repositories:**
+- **Primary:** [GitHub](https://github.com/tobias-weiss-ai-xr/opencode-saia-plugin) (active development)
+- **Mirror:** [Codeberg](https://codeberg.org/graphwiz-ai/opencode-saia-plugin) (automatic sync)
+- **Original:** [GitLab](https://gitlab-ce.gwdg.de/jlewis/opencode-saia-plugin) (jlewis/GWDG)
 
 **Other Platforms:**
 - [zot-saia-plugin](https://github.com/tobias-weiss-ai-xr/zot-saia-plugin) — SAIA provider for zot CLI
