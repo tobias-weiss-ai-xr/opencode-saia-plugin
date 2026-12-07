@@ -100,6 +100,7 @@
           }
         },
         "glm-5.3": {
+          "attachment": true,
           "name": "GLM 5.3 Flash (SAIA)",
           "reasoning": true,
           "input": [
@@ -120,6 +121,7 @@
           }
         },
         "glm-5.3-flash": {
+          "attachment": true,
           "name": "GLM 5.3 Flash (SAIA)",
           "reasoning": true,
           "input": [
@@ -158,6 +160,7 @@
           }
         },
         "mistral-large-4-1t-a52b": {
+          "attachment": true,
           "name": "Mistral Large 4 1T A52B (SAIA)",
           "reasoning": true,
           "input": [
@@ -237,6 +240,7 @@
           }
         },
         "qwen3.8-27b": {
+          "attachment": true,
           "name": "Qwen 3.8 27B (SAIA)",
           "reasoning": true,
           "input": [
@@ -354,6 +358,7 @@
           }
         },
         "best-for-vision": {
+          "attachment": true,
           "name": "best-for-vision → qwen3.8-27b",
           "reasoning": true,
           "input": [
@@ -417,6 +422,7 @@
           }
         },
         "fastest-reasoning": {
+          "attachment": true,
           "name": "fastest-reasoning → qwen3.8-27b",
           "reasoning": true,
           "input": [
