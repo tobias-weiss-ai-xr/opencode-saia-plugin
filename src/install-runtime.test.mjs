@@ -146,7 +146,7 @@ test("the installed server and TUI entrypoints import through the installed layo
         headers: typeof hooks["chat.headers"],
         slot: claim.append,
         render: typeof claim.render,
-        limits: displayLimits({ minute: 1 }),
+        limits: displayLimits({ tenSeconds: 1 }),
       }))
     `
     const { stdout } = await execFile(process.execPath, ["--import", "tsx", "--input-type=module", "-e", code], {
@@ -160,7 +160,7 @@ test("the installed server and TUI entrypoints import through the installed layo
       headers: "function",
       slot: "prompt.footer",
       render: "function",
-      limits: "1/m",
+      limits: "1/10s",
     })
   })
 })
