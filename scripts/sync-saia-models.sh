@@ -100,6 +100,18 @@ taste_for() {
     printf '%s' "$TASTE_DEFAULT"
 }
 
+# context_of <model-id> — the fact lookup with the null fallback applied, shared
+# by the base-model and alias loops so they cannot drift apart (issue #5).
+context_of() {
+    local value
+    value="$(fact_for "$1" '.context_window.tokens')"
+    if [[ "$value" == "null" ]]; then
+        print_warn "No context-window facts for $1 — using default ${DEFAULT_CONTEXT}"
+        value="$DEFAULT_CONTEXT"
+    fi
+    printf '%s' "$value"
+}
+
 # Aliases
 ALIASES=(
     "best-for-coding|qwen3-coder-next"
@@ -154,11 +166,7 @@ echo "{}" > "$TEMP_MODELS"
 echo "$FINAL_MODELS" | while read -r model_id; do
     [[ -z "$model_id" ]] && continue
     
-    context=$(fact_for "$model_id" '.context_window.tokens')
-    if [[ "$context" == "null" ]]; then
-        print_warn "No context-window facts for $model_id — using default ${DEFAULT_CONTEXT} (add to GWDG docs or collector later)"
-        context="$DEFAULT_CONTEXT"
-    fi
+    context=$(context_of "$model_id")
     description=$(fact_for "$model_id" '.name + " (SAIA)"')
     [[ "$description" == "null" || -z "$description" ]] && description="$model_id (SAIA)"
     reasoning=$(fact_for "$model_id" '.reasoning.supported == true | tostring')
@@ -209,7 +217,7 @@ for alias_row in "${ALIASES[@]}"; do
     
     # Check if target exists in final model list
     if echo "$FINAL_MODELS" | grep -qx "$target"; then
-        context=$(fact_for "$target" '.context_window.tokens')
+        context=$(context_of "$target")
         description=$(fact_for "$target" '.name + " (SAIA)"')
         reasoning=$(fact_for "$target" '.reasoning.supported == true | tostring')
         input_types=$(echo "$MODELS_JSON" | jq -r --arg id "$target" 'first(.data[] | select(.id == $id) | .input // ["text"]) | join(",")')

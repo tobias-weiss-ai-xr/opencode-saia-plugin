@@ -62,6 +62,30 @@ test("US-H2: sync script carries taste, not facts-as-literals", () => {
   assert.ok(!sync.includes("FORCE_INCLUDE"), "force-include table resurrected")
   assert.ok(!sync.includes("MODEL_METADATA"), "hand-curated metadata table resurrected")
   assert.ok(sync.includes("fact_for"), "sync script must read facts from the data file")
+  // Issue #5 regression: the alias loop once wrote "context": null because the
+  // DEFAULT_CONTEXT fallback only existed in the base-model loop. Both loops
+  // must route through the shared context_of() helper.
+  assert.ok(sync.includes("context_of"), "sync script lacks the shared context fallback")
+  const contextAssignments = sync.match(/context=\$\(context_of/g) ?? []
+  assert.equal(
+    contextAssignments.length,
+    2,
+    `expected the base and alias loops to share context_of, found ${contextAssignments.length}`,
+  )
+})
+
+test("US-H6: installer ships curated reasoning facts next to the runtime", () => {
+  // Issue #6: V2 model registration advertises effort variants from
+  // scripts/reasoning-models.json — installed runtimes must receive the file.
+  const installer = readFileSync(new URL("../src/install-runtime.mjs", import.meta.url), "utf8")
+  assert.ok(
+    installer.includes("reasoning-models.json"),
+    "install-runtime.mjs must copy scripts/reasoning-models.json into the installed runtime",
+  )
+  assert.ok(
+    existsSync(new URL("../scripts/reasoning-models.json", import.meta.url)),
+    "scripts/reasoning-models.json must exist for the installer to ship",
+  )
 })
 
 test("US-H3: shell entry points parse", () => {

@@ -7,10 +7,37 @@
 //     variants, time, cost, status, enabled, limit }
 //   Provider.Info        => { id, name, activation, package, settings, ... }
 
+import { readFileSync } from "node:fs"
 import { SAIA_BASE_URL } from "./saia-config.mjs"
 
 export const SAIA_PROVIDER_ID = "saia"
 export const DEFAULT_SAIA_MODEL = "glm-5.3-flash"
+
+// Reasoning effort ladders per SAIA model family, curated in
+// scripts/reasoning-models.json. The installer copies it next to this module;
+// in a source checkout it lives under scripts/. Longest prefix wins,
+// mirroring the collector's contract. Unknown families advertise no variants.
+const REASONING_ENTRIES = loadReasoningEntries()
+
+function loadReasoningEntries() {
+  for (const relative of ["./reasoning-models.json", "../scripts/reasoning-models.json"]) {
+    try {
+      const parsed = JSON.parse(readFileSync(new URL(relative, import.meta.url), "utf8"))
+      if (Array.isArray(parsed?.entries)) return parsed.entries
+    } catch {
+      // try the next location (source checkout vs installed runtime)
+    }
+  }
+  return []
+}
+
+export function reasoningForModel(id) {
+  return (
+    REASONING_ENTRIES.filter(
+      (entry) => typeof entry?.prefix === "string" && id.startsWith(entry.prefix),
+    ).sort((a, b) => b.prefix.length - a.prefix.length)[0] ?? {}
+  )
+}
 
 // V1 config used @ai-sdk/* package ids; v2 renames the provider packages.
 const V2_PACKAGES = Object.freeze({
@@ -63,6 +90,18 @@ export function saiaModelInfoFromApiModel(model) {
     asList(model?.input).some((modality) => ATTACHMENT_INPUTS.has(modality)) ? ["text", "image"] : ["text"],
   )
 
+  // Reasoning variants let persisted selections like saia/<model>#high keep
+  // resolving after the plugin replaces the provider's inventory. A model gets
+  // them only when the live API reports thought output AND the curated family
+  // declares an effort ladder the SAIA API actually accepts (issue #6).
+  const reasoning = reasoningForModel(id)
+  const effortLevels =
+    reasoning.supported !== false && output.includes("thought")
+      ? asList(reasoning.effort?.values).filter(
+          (level) => typeof level === "string" && level && level !== "default",
+        )
+      : []
+
   return {
     id,
     modelID: id,
@@ -73,7 +112,7 @@ export function saiaModelInfoFromApiModel(model) {
       input,
       output,
     },
-    variants: [],
+    variants: effortLevels.map((level) => ({ id: level, settings: { reasoningEffort: level } })),
     time: { released: 0 },
     cost: [],
     status: "active",

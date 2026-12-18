@@ -35,6 +35,70 @@ test("maps SAIA API models onto v2 Model.Info", () => {
   assert.ok(qwen.capabilities.output.includes("thought"))
 })
 
+test("advertises reasoning-effort variants for curated effort families", () => {
+  const info = saiaModelInfoFromApiModel({
+    id: "deepseek-v4-flash-0731",
+    name: "DeepSeek V4 Flash",
+    input: ["text"],
+    output: ["text", "thought"],
+    status: "ready",
+  })
+
+  assert.deepEqual(info.variants, [
+    { id: "low", settings: { reasoningEffort: "low" } },
+    { id: "high", settings: { reasoningEffort: "high" } },
+    { id: "max", settings: { reasoningEffort: "max" } },
+  ])
+})
+
+test("keeps variants empty for toggle-only and non-reasoning models", () => {
+  // Qwen families curate a thinking toggle but no effort ladder → no variants.
+  const toggleOnly = saiaModelInfoFromApiModel({
+    id: "qwen3.8-27b",
+    name: "Qwen 3.8 27B",
+    input: ["text"],
+    output: ["text", "thought"],
+    status: "ready",
+  })
+  assert.deepEqual(toggleOnly.variants, [])
+
+  const plain = saiaModelInfoFromApiModel({
+    id: "meta-llama-3.1-8b-instruct",
+    name: "Meta Llama 3.1 8B",
+    input: ["text"],
+    output: ["text"],
+    status: "ready",
+  })
+  assert.deepEqual(plain.variants, [])
+})
+
+test("user-configured variants survive the existing-model overlay", () => {
+  const base = () =>
+    saiaModelInfoFromApiModel({
+      id: "glm-5.3",
+      name: "GLM 5.3",
+      input: ["text"],
+      output: ["text", "thought"],
+      status: "ready",
+    })
+  const userVariants = [{ id: "fast", settings: { reasoningEffort: "low" } }]
+
+  const generated = decorateSaiaV2Provider({
+    models: [
+      {
+        id: "glm-5.3",
+        name: "GLM 5.3",
+        input: ["text"],
+        output: ["text", "thought"],
+        status: "ready",
+      },
+    ],
+    existingModels: [{ ...base(), variants: userVariants }],
+  })
+
+  assert.deepEqual(generated.models.find((model) => model.id === "glm-5.3").variants, userVariants)
+})
+
 test("overlays curated inventory and drops stale plugin-managed models", () => {
   const generated = decorateSaiaV2Provider({
     models: [READY_MODELS[0]],

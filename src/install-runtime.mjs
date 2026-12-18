@@ -1,4 +1,4 @@
-import { copyFile, chmod, mkdir, realpath, rename, rm } from "node:fs/promises"
+import { access, copyFile, chmod, mkdir, realpath, rename, rm } from "node:fs/promises"
 import { homedir } from "node:os"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
@@ -29,6 +29,16 @@ export async function installRuntime(sourceDir, configDir = defaultConfigDir()) 
   try {
     for (const file of SAIA_RUNTIME_FILES) {
       await copyRuntimeFile(sourceDir, stagingDir, file)
+    }
+
+    // Reasoning effort facts ship next to the runtime so V2 model registration
+    // can advertise the variants the SAIA API actually accepts (saia-v2.mjs).
+    const reasoningFacts = path.join(sourceDir, "..", "scripts", "reasoning-models.json")
+    try {
+      await access(reasoningFacts)
+      await copyFile(reasoningFacts, path.join(stagingDir, "reasoning-models.json"))
+    } catch {
+      console.warn("SAIA: scripts/reasoning-models.json not found — reasoning effort variants will not be advertised")
     }
 
     await mkdir(pluginRoot, { recursive: true })
