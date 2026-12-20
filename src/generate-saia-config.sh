@@ -524,6 +524,9 @@ ALIASES=(
     "fastest:meta-llama-3.1-8b-instruct"
     "fastest-reasoning:deepseek-v4-flash-0731"
     "budget:deepseek-v4-flash-0731"
+    "simple:meta-llama-3.1-8b-instruct"
+    "medium:deepseek-v4-flash-0731"
+    "complex:glm-5.3-flash"
 )
 
 for alias_entry in "${ALIASES[@]}"; do

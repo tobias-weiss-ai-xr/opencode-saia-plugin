@@ -465,6 +465,67 @@
               "top_p": 1
             }
           }
+        },
+        "simple": {
+          "name": "simple → meta-llama-3.1-8b-instruct",
+          "reasoning": false,
+          "input": [
+            "text"
+          ],
+          "limit": {
+            "context": 128000,
+            "output": 4096
+          },
+          "metadata": {
+            "cost_per_1k_tokens": 0.003,
+            "estimated_latency": "fast",
+            "category": "general",
+            "alias_of": "meta-llama-3.1-8b-instruct"
+          }
+        },
+        "medium": {
+          "name": "medium → deepseek-v4-flash-0731",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "limit": {
+            "context": 1000000,
+            "output": 32768
+          },
+          "metadata": {
+            "cost_per_1k_tokens": 0.008,
+            "estimated_latency": "fast",
+            "category": "reasoning",
+            "alias_of": "deepseek-v4-flash-0731",
+            "recommended": {
+              "temperature": 1,
+              "top_p": 1
+            }
+          }
+        },
+        "complex": {
+          "name": "complex → glm-5.3-flash",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "limit": {
+            "context": 1000000,
+            "output": 32768
+          },
+          "metadata": {
+            "cost_per_1k_tokens": 0.008,
+            "estimated_latency": "fast",
+            "category": "agentic",
+            "alias_of": "glm-5.3-flash",
+            "recommended": {
+              "temperature": 1,
+              "top_p": 0.95
+            }
+          }
         }
       }
     }
