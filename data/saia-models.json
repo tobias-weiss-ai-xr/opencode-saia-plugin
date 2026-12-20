@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-03T11:41:20.277Z",
+  "generated_at": "2026-12-20T06:47:17.317Z",
   "sources": {
     "live_api": "https://chat-ai.academiccloud.de/v1/models",
-    "docs": "https://docs.hpc.gwdg.de/services/ai-services/chat-ai/models/index.html",
+    "docs": "https://docs.ai.gwdg.de/en/services/chat-ai/usage/models/index.html",
     "reasoning": "scripts/reasoning-models.json (curated; see entry sources)",
     "context": "GWDG docs table, fallback scripts/context-facts.json (curated; see entry sources)",
     "notes": "context_window.tokens is derived from the docs display value (k=1e3, M=1e6); the display string preserves the source. External (closed) models are excluded — the SAIA API does not serve them."
@@ -81,7 +81,7 @@
         "created": 1793031766,
         "name": "GLM 5.3",
         "status": "ready",
-        "demand": 3,
+        "demand": 6,
         "input": [
           "text"
         ],
@@ -97,7 +97,7 @@
         "created": 1787908914,
         "name": "GLM 5.3 Flash",
         "status": "ready",
-        "demand": 3,
+        "demand": 0,
         "input": [
           "text",
           "image",
@@ -130,7 +130,7 @@
         "created": 1793371638,
         "name": "Mistral Large 4 1T A52B",
         "status": "ready",
-        "demand": 6,
+        "demand": 0,
         "input": [
           "text",
           "image"
@@ -194,7 +194,7 @@
         "created": 1776865347,
         "name": "Qwen 3.5 397B A17B",
         "status": "ready",
-        "demand": 3,
+        "demand": 0,
         "input": [
           "text",
           "image"
@@ -338,6 +338,7 @@
     {
       "id": "eurollm-22b-instruct-2512",
       "name": "EuroLLM 22B Instruct 2512",
+      "org": "EuroLLM",
       "status": "ready",
       "input": [
         "text"
@@ -349,10 +350,15 @@
         "display": "32k",
         "tokens": 32000
       },
-      "context_source": "curated",
+      "context_source": "docs",
+      "released": "Dec 2025",
       "reasoning": {
         "supported": false,
         "note": "dense multilingual model, text-only output, no reasoning switch"
+      },
+      "notes": {
+        "advantages": "Multilingual (35 languages, including all 24 official EU languages), trained in Europe",
+        "limitations": "Not aligned to human preferences, see below"
       }
     },
     {
@@ -398,7 +404,7 @@
         "tokens": 1000000
       },
       "context_source": "docs",
-      "released": "Feb 2026",
+      "released": "Aug 2026",
       "reasoning": {
         "supported": true,
         "toggle": {
@@ -450,7 +456,7 @@
         "tokens": 1000000
       },
       "context_source": "docs",
-      "released": "Feb 2026",
+      "released": "Aug 2026",
       "reasoning": {
         "supported": true,
         "toggle": {

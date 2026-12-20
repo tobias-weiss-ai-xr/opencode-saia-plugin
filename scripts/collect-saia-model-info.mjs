@@ -32,7 +32,7 @@ import { fileURLToPath } from "node:url"
 import process from "node:process"
 
 const API_BASE = process.env.SAIA_API_URL?.replace(/\/+$/, "") ?? "https://chat-ai.academiccloud.de/v1"
-const DOCS_URL = "https://docs.hpc.gwdg.de/services/ai-services/chat-ai/models/index.html"
+const DOCS_URL = "https://docs.ai.gwdg.de/en/services/chat-ai/usage/models/index.html"
 
 function warn(message) {
   console.warn(`[WARN] ${message}`)
